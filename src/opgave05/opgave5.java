@@ -3,6 +3,7 @@ package opgave05;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.sql.*;
+import java.time.LocalDate;
 import java.util.Scanner;
 
 public class opgave5 {
@@ -30,11 +31,13 @@ public class opgave5 {
                 prestmt.clearParameters();
 
                 prestmt.setInt(1, Integer.parseInt(tidsId.trim()));
-                prestmt.setString(2, Time.parse(startTid.trim()));
-                prestmt.setInt(3, Integer.parseInt(alder.trim()));
+                prestmt.setDate(2, java.sql.Date.valueOf(startTid));
+                prestmt.setDate(3, java.sql.Date.valueOf(slutTid));
+                prestmt.setString(4,beskrivelseAfArbejde);
+                prestmt.setDate(5, java.sql.Date.valueOf(datoForRegistrering));
 
                 prestmt.executeUpdate();
-                System.out.println("Medlem indsat");
+                System.out.println("Tidsregistrering lavet");
 
                 if (prestmt != null)
                     prestmt.close();
